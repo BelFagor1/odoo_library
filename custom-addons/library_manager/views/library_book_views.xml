@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="library_book_tree" model="ir.ui.view">
+        <field name="name">library.book.tree</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="author"/>
+                <field name="isbn"/>
+                <field name="status"/>
+                <field name="borrower_id"/>
+                <field name="due_date"/>
+                <field name="days_left"/>
+            </tree>
+        </field>
+    </record>
+
+    
+    <record id="library_book_form" model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <form string="Книга">
+                <sheet>
+                    <header>
+                        <button name="action_borrow" string="Видати книгу" type="object" 
+                                invisible="status != 'available'"/>
+                        <button name="action_return" string="Повернути книгу" type="object" 
+                                invisible="status != 'borrowed'"/>
+                        <field name="status" widget="statusbar" statusbar_visible="available,borrowed,lost"/>
+                    </header>
+                    <group>
+                        <field name="name"/>
+                        <field name="author"/>
+                        <field name="isbn"/>
+                        <field name="status"/>
+                        <field name="borrower_id"/>
+                        <field name="due_date"/>
+                        <field name="days_left" readonly="1"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>
